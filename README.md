@@ -6,7 +6,7 @@
 ### The Ultimate AI-Powered Agentic IDE & Desktop Workstation on Mobile
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20ARM64-brightgreen.svg?style=for-the-badge&logo=android)](https://github.com/erfan2255/debian-on-android)
-[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-v2.33.0%20Hub-blue.svg?style=for-the-badge&logo=google)](https://antigravity.google)
+[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-v2.37.0%20Hub-blue.svg?style=for-the-badge&logo=google)](https://antigravity.google)
 [![glibc](https://img.shields.io/badge/glibc-%3E%3D%202.28%20(2.41%20Verified)-orange.svg?style=for-the-badge&logo=gnu)](https://www.gnu.org/software/libc/)
 [![Container](https://img.shields.io/badge/Supported-Tiny%20Container%20%26%20Termux-purple.svg?style=for-the-badge&logo=linux)](https://github.com/Cateners/tiny_container)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -21,10 +21,10 @@
 
 ## 🌟 Why Antigravity on Android?
 
-**Google Antigravity 2.0** is the next-generation agentic AI development platform featuring autonomous subagents, an interactive visual coding canvas, multi-model support, and integrated artifact intelligence. 
+**Google Antigravity 2.0** is the next-generation agentic AI development platform featuring autonomous subagents, an interactive visual coding canvas, multi-model support, and integrated artifact intelligence.
 
 With this project, you can run the **full native desktop GUI of Antigravity 2.0** directly on your Android device (Snapdragon, MediaTek, Exynos, Tablets, Foldables) with:
-* 🔄 **Always Up-to-Date:** The installer automatically fetches the latest official **Antigravity Hub** release directly from `antigravity.google/download` (with `v2.33.0` fallback) and cleanly upgrades existing installs.
+* 🔄 **Always Up-to-Date:** The installer automatically fetches the latest official **Antigravity Hub** release directly from `antigravity.google/download` (with `v2.37.0` fallback) and includes a 1-command `update-antigravity` updater.
 * ⚡ **Full Native ARM64 Performance:** Runs directly linked against Debian's **GNU C Library (`glibc 2.41`)** — exceeding all official requirements (`glibc >= 2.28`).
 * 🎨 **Visual Multi-Agent Canvas:** Create, debug, orchestrate subagents, and edit code visually on your mobile touchscreen or external monitor with crisp vector icon fonts and sRGB antialiasing.
 * 🤖 **Official Antigravity CLI (`agy`):** Installs the official terminal-based autonomous coding agent alongside the GUI.
@@ -61,7 +61,7 @@ graph LR
    * Grab the latest APK from the [Tiny Container Releases](https://github.com/Cateners/tiny_container/releases) page and install it on your device.
 2. **Open the App:**
    * Open Tiny Container. It will automatically initialize the Debian desktop environment in ~2 minutes.
-3. **Run the 1-Line Antigravity Installer (or Updater):**
+3. **Run the 1-Line Antigravity Installer:**
    * Open the **Terminal** icon inside your Tiny Container desktop and paste:
    ```bash
    bash -c "$(curl -fsSL https://raw.githubusercontent.com/erfan2255/debian-on-android/main/setup-antigravity.sh)"
@@ -84,6 +84,16 @@ For developers who want a full customizable stack with Wine gaming emulation and
    ```
 3. **Launch the Desktop:**
    * Type `start-x11` in Termux and launch Antigravity 2.0 from your desktop!
+
+---
+
+## ⬆️ Updating Antigravity Anytime
+
+Already installed? Update both the **Google Antigravity 2.0 GUI** and **`agy` CLI** to the latest release in seconds without reinstalling dependencies:
+
+```bash
+update-antigravity
+```
 
 ---
 
