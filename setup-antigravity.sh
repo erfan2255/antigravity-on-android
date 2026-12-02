@@ -69,21 +69,24 @@ $SUDO mkdir -p /opt/antigravity
 
 if [ "$ARCH" == "aarch64" ] || [ "$ARCH" == "arm64" ]; then
     TARGET_ARCH="linux-arm"
-    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.33.0-4731201358004224/linux-arm/Antigravity.tar.gz"
+    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/linux-arm/Antigravity.tar.gz"
 else
     TARGET_ARCH="linux-x64"
-    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.33.0-4731201358004224/linux-x64/Antigravity.tar.gz"
+    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/linux-x64/Antigravity.tar.gz"
 fi
 
 echo "Checking for latest release from antigravity.google/download..."
-DOWNLOAD_URL=$(curl -fsSL "https://antigravity.google/download" 2>/dev/null | grep -oE "https://storage\.googleapis\.com/antigravity-public/antigravity-hub/[^\"' ]+/${TARGET_ARCH}/Antigravity\.tar\.gz" | head -n 1 || true)
+DOWNLOAD_URL=$(curl -fsSL --max-time 15 -A "Mozilla/5.0" "https://antigravity.google/download" 2>/dev/null | grep -oE "https://storage\.googleapis\.com/antigravity-public/antigravity-hub/[^\"' <>]+/${TARGET_ARCH}/Antigravity\.tar\.gz" | head -n 1 || true)
 if [ -z "$DOWNLOAD_URL" ]; then
+    echo -e "${C_YELLOW}Could not auto-detect latest URL; using fallback (v2.37.0)...${C_RESET}"
     DOWNLOAD_URL="$FALLBACK_URL"
 fi
 
+VERSION_STR=$(echo "$DOWNLOAD_URL" | grep -oE "antigravity-hub/[^/]+" | cut -d'/' -f2 || echo "latest")
+echo -e "Downloading version: ${C_GREEN}${VERSION_STR}${C_RESET}"
 echo "Fetching archive from: $DOWNLOAD_URL"
 $SUDO rm -rf /opt/antigravity/*
-curl -fsSL "$DOWNLOAD_URL" | $SUDO tar -xz -C /opt/antigravity --strip-components=1
+curl -fL --progress-bar "$DOWNLOAD_URL" | $SUDO tar -xz -C /opt/antigravity --strip-components=1
 
 # Create CLI / terminal wrapper with robust binary detection
 cat << 'EOF' | $SUDO tee /usr/local/bin/antigravity > /dev/null
@@ -173,6 +176,33 @@ fi
 EOF
 $SUDO chmod +x /usr/local/bin/sync-antigravity
 
+# One-Command Updater Helper
+cat << 'EOF' | $SUDO tee /usr/local/bin/update-antigravity > /dev/null
+#!/bin/bash
+set -e
+if [ "$EUID" -ne 0 ]; then SUDO="sudo"; else SUDO=""; fi
+ARCH=$(uname -m)
+if [ "$ARCH" == "aarch64" ] || [ "$ARCH" == "arm64" ]; then
+    TARGET_ARCH="linux-arm"
+else
+    TARGET_ARCH="linux-x64"
+fi
+echo "Checking for latest Google Antigravity release ($TARGET_ARCH)..."
+DOWNLOAD_URL=$(curl -fsSL --max-time 15 -A "Mozilla/5.0" "https://antigravity.google/download" 2>/dev/null | grep -oE "https://storage\.googleapis\.com/antigravity-public/antigravity-hub/[^\"' <>]+/${TARGET_ARCH}/Antigravity\.tar\.gz" | head -n 1 || true)
+if [ -z "$DOWNLOAD_URL" ]; then
+    echo "Error: Could not fetch the latest download URL from antigravity.google/download."
+    exit 1
+fi
+VERSION_STR=$(echo "$DOWNLOAD_URL" | grep -oE "antigravity-hub/[^/]+" | cut -d'/' -f2 || echo "latest")
+echo "Updating to version: $VERSION_STR"
+$SUDO mkdir -p /opt/antigravity
+$SUDO rm -rf /opt/antigravity/*
+curl -fL --progress-bar "$DOWNLOAD_URL" | $SUDO tar -xz -C /opt/antigravity --strip-components=1
+curl -fsSL https://antigravity.google/cli/install.sh | bash > /dev/null 2>&1 || true
+echo "Antigravity updated successfully to $VERSION_STR!"
+EOF
+$SUDO chmod +x /usr/local/bin/update-antigravity
+
 # Install Antigravity CLI (agy) & Dev Runtimes
 echo "Installing Antigravity CLI (agy)..."
 curl -fsSL https://antigravity.google/cli/install.sh | bash > /dev/null 2>&1 || true
@@ -185,9 +215,10 @@ echo ""
 echo -e "${C_GREEN}==============================================================${C_RESET}"
 echo -e "${C_GREEN}   🎉 Google Antigravity 2.0 is Successfully Installed!       ${C_RESET}"
 echo -e "${C_GREEN}==============================================================${C_RESET}"
-echo -e "You can launch Antigravity in two ways:"
+echo -e "Available shortcuts & commands:"
 echo -e "  1. 🖱️  ${C_CYAN}Desktop Icon:${C_RESET} Double-click the 'Google Antigravity 2.0' icon on your desktop."
 echo -e "  2. 💻  ${C_CYAN}Terminal:${C_RESET}     Type '${C_YELLOW}antigravity${C_RESET}' in terminal to launch GUI."
 echo -e "  3. 🤖  ${C_CYAN}CLI Agent:${C_RESET}    Type '${C_YELLOW}agy${C_RESET}' for command-line agent."
 echo -e "  4. 🔄  ${C_CYAN}Sync Chats:${C_RESET}   Type '${C_YELLOW}sync-antigravity${C_RESET}' to import PC chats."
+echo -e "  5. ⬆️  ${C_CYAN}Update App:${C_RESET}   Type '${C_YELLOW}update-antigravity${C_RESET}' anytime to get the latest release."
 echo ""
