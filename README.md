@@ -6,7 +6,7 @@
 ### The Ultimate AI-Powered Agentic IDE & Desktop Workstation on Mobile
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20ARM64-brightgreen.svg?style=for-the-badge&logo=android)](https://github.com/erfan2255/debian-on-android)
-[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-v2.37.0%20Hub-blue.svg?style=for-the-badge&logo=google)](https://antigravity.google)
+[![Antigravity](https://img.shields.io/badge/Google%20Antigravity-v2.39.0%20Hub-blue.svg?style=for-the-badge&logo=google)](https://antigravity.google)
 [![glibc](https://img.shields.io/badge/glibc-%3E%3D%202.28%20(2.41%20Verified)-orange.svg?style=for-the-badge&logo=gnu)](https://www.gnu.org/software/libc/)
 [![Container](https://img.shields.io/badge/Supported-Tiny%20Container%20%26%20Termux-purple.svg?style=for-the-badge&logo=linux)](https://github.com/Cateners/tiny_container)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -24,7 +24,7 @@
 **Google Antigravity 2.0** is the next-generation agentic AI development platform featuring autonomous subagents, an interactive visual coding canvas, multi-model support, and integrated artifact intelligence.
 
 With this project, you can run the **full native desktop GUI of Antigravity 2.0** directly on your Android device (Snapdragon, MediaTek, Exynos, Tablets, Foldables) with:
-* 🔄 **Always Up-to-Date:** The installer automatically fetches the latest official **Antigravity Hub** release directly from `antigravity.google/download` (with `v2.37.0` fallback) and includes a 1-command `update-antigravity` updater.
+* 🔄 **Always Up-to-Date:** The installer automatically fetches the latest official **Antigravity Hub** release directly from `antigravity.google/download` (with `v2.39.0` fallback) and includes a 1-command `update-antigravity` updater.
 * ⚡ **Full Native ARM64 Performance:** Runs directly linked against Debian's **GNU C Library (`glibc 2.41`)** — exceeding all official requirements (`glibc >= 2.28`).
 * 🎨 **Visual Multi-Agent Canvas:** Create, debug, orchestrate subagents, and edit code visually on your mobile touchscreen or external monitor with crisp vector icon fonts and sRGB antialiasing.
 * 🤖 **Official Antigravity CLI (`agy`):** Installs the official terminal-based autonomous coding agent alongside the GUI.
