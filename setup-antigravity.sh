@@ -69,16 +69,16 @@ $SUDO mkdir -p /opt/antigravity
 
 if [ "$ARCH" == "aarch64" ] || [ "$ARCH" == "arm64" ]; then
     TARGET_ARCH="linux-arm"
-    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/linux-arm/Antigravity.tar.gz"
+    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-arm/Antigravity.tar.gz"
 else
     TARGET_ARCH="linux-x64"
-    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/linux-x64/Antigravity.tar.gz"
+    FALLBACK_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-x64/Antigravity.tar.gz"
 fi
 
 echo "Checking for latest release from antigravity.google/download..."
 DOWNLOAD_URL=$(curl -fsSL --max-time 15 -A "Mozilla/5.0" "https://antigravity.google/download" 2>/dev/null | grep -oE "https://storage\.googleapis\.com/antigravity-public/antigravity-hub/[^\"' <>]+/${TARGET_ARCH}/Antigravity\.tar\.gz" | head -n 1 || true)
 if [ -z "$DOWNLOAD_URL" ]; then
-    echo -e "${C_YELLOW}Could not auto-detect latest URL; using fallback (v2.37.0)...${C_RESET}"
+    echo -e "${C_YELLOW}Could not auto-detect latest URL; using fallback (v2.39.0)...${C_RESET}"
     DOWNLOAD_URL="$FALLBACK_URL"
 fi
 
